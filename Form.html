@@ -1,0 +1,28 @@
+<!-- HTML -->
+ <style>
+ 
+ </style>
+ 
+ <fieldset>
+
+<form id="myForm">
+  <p>Login form</p>
+  USERNAME
+  <input type="text" id="name" placeholder="Enter your name"><br><br><br>
+  EMAIL
+  <input type="email" id="email" placeholder="Enter your email"><br><br><br>
+  <button type="submit">Submit</button>
+</form>
+</fieldset>
+
+<script>
+// JavaScript
+document.getElementById('myForm').addEventListener('submit', function(e) {
+  e.preventDefault(); // Prevent page refresh
+  
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  
+  console.log('Form submitted:', { name, email });
+});
+</script>

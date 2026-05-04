@@ -1,0 +1,19 @@
+<html>
+<body>
+     <h1>Welcome to HTML addEventListener</h1>
+<p id="myP"></p> 
+<button id="btnM">GENERATE</button> 
+<script> 
+     document.getElementById("btnM").addEventListener("click",mine); 
+function mine() 
+{ 
+for (var i = 1; i <= 10; i++) 
+{ 
+     if(i%2==0){
+ //this is for output
+    document.getElementById("myP").innerHTML = document.getElementById("myP").innerHTML  + i + "<br>" 
+} }
+} 
+</script> 
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tree Example</title>
+</head>
+<body>
+
+<script>
+
+class TreeNode {
+    constructor(data) {
+        this.data = data;
+        this.children = [];
+    }
+
+    addChild(node) {
+        this.children.push(node);
+    }
+}
+
+// Create nodes
+let A = new TreeNode("A");
+let B = new TreeNode("B");
+let C = new TreeNode("C");
+let D = new TreeNode("D");
+let E = new TreeNode("E");
+
+// Build tree
+A.addChild(B);
+A.addChild(C);
+B.addChild(D);
+B.addChild(E);
+
+console.log(A);
+
+</script>
+
+</body>
+</html>

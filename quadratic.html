@@ -1,0 +1,31 @@
+<script>
+    let A =parseInt(prompt("Plz,Enter the value of A"));
+    let B =parseInt(prompt("Plz,Enter the value of B"));
+    let C =parseInt(prompt("Plz,Enter the value of C"));
+    if(A==0){
+        document.write("No Quadratic Equation")
+    }
+    let Delta = (B**2)-(4*A*C);
+    if (Delta > 0){
+        document.write("Equation has two Distanct Roots");
+        let X1 = (-B+ Math.sqrt(Delta))/ (2*A);
+        let X2 = (-B- Math.sqrt(Delta))/ (2*A);
+        document.write("X1=",X1 );
+        document.write("\n X2=",X2 );
+
+    }
+    else if(Delta == 0){
+        document.write("Equation has Only one Root,X1=X2");
+        let X= (-B+ Math)/ (2*a);
+        document.write("\n X=",X );
+    }
+    else {
+         document.write("Equation has two Distanct Complex Roots");
+         document.write("Delta is equal to i");
+         Img=(Math.sqrt( Delta)*(-1))/ (2*A);
+        let X1 = (-B)/ (2*A)+ Img;
+        let X2 = (-B)/ (2*A)- Img;
+        document.write("X1=",X1 );
+        document.write("\n X2=",X2 );
+    }
+</script>

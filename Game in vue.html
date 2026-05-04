@@ -1,0 +1,22 @@
+
+    <template>
+  <div>
+    <h1>{{ message }}</h1>
+    <button @click="startGame">Start Game</button>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      message: "Welcome to My Game!",
+    };
+  },
+  methods: {
+    startGame() {
+      this.message = "Game Started!";
+    },
+  },
+};
+</script>

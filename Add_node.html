@@ -1,0 +1,105 @@
+<script>
+class Node {
+    int data;
+    Node next;
+    
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+class LinkedList {
+    Node head;
+    Node tail;
+    int size;
+    
+    LinkedList() {
+        head = null;
+        tail = null;
+        size = 0;
+    }
+    
+    // Insert node at the end
+    public void insertAtEnd(int data) {
+        Node newNode = new Node(data);
+        
+        // Case 1: Empty list
+        if (head == null) {
+            head = newNode;
+            tail = newNode;
+        } 
+        // Case 2: Non-empty list
+        else {
+            tail.next = newNode;
+            tail = newNode;
+        }
+        
+        size++;
+        System.out.println("Inserted " + data + " at the end");
+    }
+    
+    // Alternative method without tail pointer
+    public void insertAtEndTraditional(int data) {
+        Node newNode = new Node(data);
+        
+        if (head == null) {
+            head = newNode;
+            return;
+        }
+        
+        Node current = head;
+        while (current.next != null) {
+            current = current.next;
+        }
+        current.next = newNode;
+    }
+    
+    // Display the list
+    public void display() {
+        if (head == null) {
+            System.out.println("List is empty!");
+            return;
+        }
+        
+        System.out.print("Linked List: ");
+        Node current = head;
+        while (current != null) {
+            System.out.print(current.data);
+            if (current.next != null) {
+                System.out.print(" -> ");
+            }
+            current = current.next;
+        }
+        System.out.println(" -> null");
+        System.out.println("Size: " + size);
+        System.out.println("Head: " + head.data + ", Tail: " + tail.data);
+    }
+    
+    public static void main(String[] args) {
+        LinkedList list = new LinkedList();
+        
+        System.out.println("=== Building List by Inserting at End ===\n");
+        
+        // Insert elements at the end
+        list.insertAtEnd(10);
+        list.display();
+        System.out.println();
+        
+        list.insertAtEnd(20);
+        list.display();
+        System.out.println();
+        
+        list.insertAtEnd(30);
+        list.display();
+        System.out.println();
+        
+        list.insertAtEnd(40);
+        list.display();
+        System.out.println();
+        
+        list.insertAtEnd(50);
+        list.display();
+    }
+}
+</script>

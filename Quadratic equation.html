@@ -1,0 +1,31 @@
+
+
+<script>
+
+let a = parseFloat(prompt("Enter value of a:"));
+let b = parseFloat(prompt("Enter value of b:"));
+let c = parseFloat(prompt("Enter value of c:"));
+
+let Delta = (b*b) - (4*a*c);
+
+if (a === 0) {
+    document.write("Not a quadratic equation");
+}
+else if (Delta > 0) {
+    let X1 = (-b + Math.sqrt(Delta)) / (2*a);
+    let X2 = (-b - Math.sqrt(Delta)) / (2*a);
+
+    document.write("Two real roots:<br>");
+    document.write("Root1 = " + X1 + "<br>");
+    document.write("Root2 = " + X2);
+}
+else if (Delta === 0) {
+    let root = -b / (2*a);
+
+    document.write("One real root: " + root);
+}
+else {
+    document.write("Roots are complex numbers");
+}
+
+</script>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Queue with Prompt Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .output {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            min-height: 200px;
+            font-family: monospace;
+            white-space: pre-line;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            margin: 10px 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .queue-display {
+            background-color: #e3f2fd;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Implementation of Queue Data Structure </h1>
+       
+        
+        <div>
+            <button onclick="runQueueDemo()">Run Queue </button>
+            <button onclick="clearOutput()">Clear</button>
+        </div>
+        
+        <div class="output" id="output">
+            "Run Queue" 
+        </div>
+        
+        <div class="queue-display" id="queueDisplay">
+             Current s: [ ]
+        </div>
+    </div>
+
+    <script>
+        // Queue Class Definition
+        class Queue {
+            constructor() {
+                this.items = [];
+                this.log("Queue created!");
+            }
+            
+            log(message) {
+                const output = document.getElementById('output');
+                output.innerHTML += message + '\n';
+            }
+            
+            updateDisplay() {
+                const display = document.getElementById('queueDisplay');
+                display.innerHTML = `Current Queue: [ ${this.items.join(' → ')} ]`;
+            }
+            
+            enqueue(element) {
+                this.items.push(element);
+                this.log(`Added '${element}' to the queue`);
+                this.updateDisplay();
+            }
+            
+            dequeue() {
+                if (this.isEmpty()) {
+                    this.log(" Queue is empty! Cannot dequeue");
+                    return null;
+                }
+                const removedItem = this.items.shift();
+                this.log(` Removed '${removedItem}' from the front`);
+                this.updateDisplay();
+                return removedItem;
+            }
+            
+            peek() {
+                if (this.isEmpty()) {
+                    this.log(" Queue is empty! Nothing to peek");
+                    return null;
+                }
+                const frontItem = this.items[0];
+                this.log(`Front element is: '${frontItem}'`);
+                return frontItem;
+            }
+            
+            isEmpty() {
+                return this.items.length === 0;
+            }
+            
+            display() {
+                if (this.isEmpty()) {
+                    this.log(" Queue is empty");
+                } else {
+                    this.log(`Queue contents: ${this.items.join(' → ')}`);
+                }
+                this.updateDisplay();
+            }
+            
+            size() {
+                return this.items.length;
+            }
+        }
+
+        // Main demo function using prompt
+        function runQueueDemo() {
+            const output = document.getElementById('output');
+            output.innerHTML = ''; // Clear previous output
+            
+            const queue = new Queue();
+            queue.log("=".repeat(40));
+            queue.log("QUEUE DEMO WITH PROMPT");
+            queue.log("=".repeat(40));
+            
+            // Get user input using prompt
+            let continueDemo = true;
+            
+            while (continueDemo) {
+                let choice = prompt(
+                    "Choose an operation:\n" +
+                    "1 Enqueue (Add element)\n" +
+                    "2 Dequeue (Remove front)\n" +
+                    "3 Peek (See front)\n" +
+                    "4 Check if empty\n" +
+                    "5 Display queue\n" +
+                    "6 Exit\n\n" +
+                    "Enter number (1-6):"
+                );
+                
+                switch(choice) {
+                    case '1':
+                        let element = prompt("Enter element to add:");
+                        if (element !== null && element !== "") {
+                            queue.enqueue(element);
+                        } else {
+                            queue.log(" Operation cancelled");
+                        }
+                        break;
+                        
+                    case '2':
+                        queue.dequeue();
+                        break;
+                        
+                    case '3':
+                        queue.peek();
+                        break;
+                        
+                    case '4':
+                        queue.log(`Is queue empty? ${queue.isEmpty()}`);
+                        break;
+                        
+                    case '5':
+                        queue.display();
+                        break;
+                        
+                    case '6':
+                        continueDemo = false;
+                        queue.log("\n Demo ended!");
+                        break;
+                        
+                    default:
+                        if (choice !== null) {
+                            queue.log(" Invalid choice! Please enter 1-6");
+                        }
+                }
+            }
+        }
+        
+        //function clearOutput() {
+          //  document.getElementById('output').innerHTML = 'Output cleared. Click "Run Queue Demo" to start!';
+           // document.getElementById('queueDisplay').innerHTML = ' Current Queue: [ ]';
+       // }
+    </script>
+</body>
+</html>

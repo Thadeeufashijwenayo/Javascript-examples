@@ -1,0 +1,16 @@
+<html>
+    <body>
+HTML:
+<template>
+  <form @submit.prevent="createUser">
+    <label>Name:</label>
+    <input v-model="name" type="text">
+    <label>Email:</label>
+    <input v-model="email" type="email">
+    <label>Password:</label>
+    <input v-model="password" type="password">
+    <button type="submit">Create User</button>
+  </form>
+</template>
+</body>
+</html>

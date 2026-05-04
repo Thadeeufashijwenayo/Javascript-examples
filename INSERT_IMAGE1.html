@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display Image on Button Click</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 20px;
+        }
+        
+        button:hover {
+            background-color: #45a049;
+        }
+        
+        #imageContainer {
+            margin-top: 20px;
+        }
+        
+        img {
+            max-width: 500px;
+            max-height: 400px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <h1>Image Display Program</h1>
+    
+    <!-- Button that triggers image display -->
+    <button onclick="displayImage()">DISPLAY</button>
+    
+    <!-- Container where image will be displayed -->
+    <div id="imageContainer"></div>
+
+    <script>
+        function displayImage() {
+            // Get the container element
+            const container = document.getElementById('imageContainer');
+            
+            // Clear any existing content
+            container.innerHTML = '';
+            
+            // Create new image element
+            const img = document.createElement('img');
+            
+            // Set image source (replace with your image URL)
+            img.src = 'D:\L3 SWD\APPL TO JAVASCRIPT\Javascript example programs/123.jpg';
+            
+            // Set alternative text
+            img.alt = 'Displayed Image';
+            
+            // Add image to container
+            container.appendChild(img);
+        }
+    </script>
+</body>
+</html>

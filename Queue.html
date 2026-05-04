@@ -1,0 +1,56 @@
+<script>
+class Queue {
+    constructor() {
+        /** Initialize an empty queue using array */
+        this.items = [2,3,4,5,6,7,8,];
+         document.write("✅ Queue created!");
+    }
+    
+    enqueue(element) {
+        /** Add an element to the back of the queue */
+        this.items.push(1);
+        document.write(`✅ Added '${1}' to the queue`);
+    }
+    
+    dequeue() {
+        /** Remove and return the front element from the queue */
+        if (this.isEmpty()) {
+            document.write("❌ Queue is empty! Cannot dequeue");
+            return null;
+        }
+        const removedItem = this.items.shift(); // Remove first element
+        document.write(`✅ Removed '${removedItem}' from the front`);
+        return removedItem;
+    }
+    
+    peek() {
+        /** Return the front element without removing it */
+        if (this.isEmpty()) {
+            document.write("❌ Queue is empty! Nothing to peek");
+            return null;
+        }
+        const frontItem = this.items[0];
+        document.write(`👀 Front element is: '${frontItem}'`);
+        return frontItem;
+    }
+    
+    isEmpty() {
+        /** Check if the queue is empty */
+        return this.items.length === 0;
+    }
+    
+    display() {
+        /** Display all elements in the queue */
+        if (this.isEmpty()) {
+            document.write("📭 Queue is empty");
+        } else {
+            document.write("📋 Queue contents (front to back):", this.items);
+        }
+    }
+    
+    size() {
+        /** Return the number of elements in the queue */
+        return this.items.length;
+    }
+}
+</script>

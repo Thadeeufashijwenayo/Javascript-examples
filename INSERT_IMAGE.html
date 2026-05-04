@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display Local Image on Click</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background-color: #f0f0f0;
+        }
+        
+        button {
+            padding: 12px 30px;
+            font-size: 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #0056b3;
+        }
+        
+        .image-container {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        img {
+            max-width: 100%;
+            max-height: 500px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Click Button to Display Image</h1>
+    
+    <button id="displayBtn">DISPLAY</button>
+    
+    <div id="imageContainer" class="image-container hidden">
+        <img src="D:\L3 SWD\APPL TO JAVASCRIPT\Javascript example programs/123.jpg" alt="Displayed Image">
+        <img src="D:\L3 SWD\APPL TO JAVASCRIPT\Javascript example programs/123.jpg" alt="Displayed Image">
+        <p>Image displayed successfully!</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const button = document.getElementById('displayBtn');
+            const container = document.getElementById('imageContainer');
+            
+            button.addEventListener('click', function() {
+                // Remove hidden class to display the image
+                container.classList.remove('hidden');
+                
+                // Optional: Change button text after click
+                button.textContent = 'IMAGE DISPLAYED';
+                button.style.backgroundColor = '#28a745';
+            });
+        });
+    </script>
+</body>
+</html>

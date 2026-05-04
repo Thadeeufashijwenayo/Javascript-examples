@@ -1,0 +1,14 @@
+<html>
+    <body>
+        <p id="r"></p>
+        <button id="d">clickme</button>
+        <script>
+            document.getElementById("d").addEventListener("click",s);
+            function s(){
+                for(let m=10;m>1;m--){
+                    document.getElementById("r").innerHTML=document.getElementById("r").innerHTML+m+"<br>";
+                }
+            }
+        </script>
+    </body>
+</html>

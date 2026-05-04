@@ -1,0 +1,13 @@
+<script>
+function findLargestInRange(num1, num2) {
+    if (num1 < 40 || num1 > 60 || num2 < 40 || num2 > 60) {
+        return "Both numbers must be in the range of 40 to 60.";
+    }
+    return num1 > num2 ? num1 : num2;
+}
+
+// Example usage
+console.log(findLargestInRange(45, 55)); // Output: 55
+console.log(findLargestInRange(60, 50)); // Output: 60
+console.log(findLargestInRange(39, 50)); // Output: Both numbers must be in the range of 40 to 60.
+</script>
